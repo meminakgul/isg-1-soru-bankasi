@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İSG 1 — 1000 Soru Bankası</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <h1>İSG 1 Soru Bankası</h1>
+        <span class="subtitle" id="metaSummary">999 soru · TEST 1–10</span>
+      </div>
+      <div class="top-actions">
+        <div class="score-badges" aria-label="İstatistikler">
+          <span class="badge badge-correct" title="Doğru sayısı">✓ <strong id="statCorrect">0</strong></span>
+          <span class="badge badge-wrong" title="Yanlış sayısı">✕ <strong id="statWrong">0</strong></span>
+          <span class="badge badge-streak hidden" id="streakBadge" title="Challenge Seri">🔥 <strong id="statStreak">0</strong></span>
+        </div>
+        <button type="button" class="btn btn-icon" id="drawerToggleBtn" title="Soru Gezgini ve Arama (G)">
+          <span class="btn-icon-glyph">☰</span>
+          <span class="btn-label">Gezgin</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Karanlık / Aydınlık Tema (T)">
+          <span class="btn-icon-glyph" id="themeIcon">🌙</span>
+          <span class="btn-label" id="themeLabel">Karanlık</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Checkboxes (Matching Reference Layout) -->
+    <section class="modes-section" aria-label="Çalışma Modları">
+      <label class="checkbox-row">
+        <input type="checkbox" id="chkAlwaysShow" />
+        <span>Doğru cevabı her zaman göster</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chkChallenge" />
+        <span>Challenge Mode <small class="mode-hint">(tek hak, canlı seri ve süre)</small></span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chkShuffle" />
+        <span>Karıştırma modu</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chkShuffleOpts" />
+        <span>Şıkları karıştır</span>
+      </label>
+    </section>
+
+    <!-- Range & Quick Presets Box (Matching Reference Layout) -->
+    <section class="range-box" aria-label="Soru Aralığı ve Filtreler">
+      <div class="range-inputs-row">
+        <div class="range-field-group">
+          <label for="inputStart">Baş:</label>
+          <input type="number" id="inputStart" min="1" max="1000" value="1" />
+          <label for="inputEnd">Bitiş:</label>
+          <input type="number" id="inputEnd" min="1" max="1000" value="1000" />
+          <button type="button" class="btn" id="btnApplyRange">Uygula</button>
+          <button type="button" class="btn" id="btnShuffleNow">Karıştır</button>
+        </div>
+        <div class="range-util-group">
+          <label for="inputJump" class="sr-only">Soru numarasına git</label>
+          <input type="number" id="inputJump" min="1" max="1000" placeholder="No'ya git..." class="jump-input" />
+          <button type="button" class="btn" id="btnJump">Git</button>
+          <button type="button" class="btn btn-subtle" id="btnResetProgress" title="Çözülen cevapları sıfırla">Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="presets-row" id="mainPresets">
+        <button type="button" class="btn preset-btn active" data-start="1" data-end="1000">1-1000</button>
+        <button type="button" class="btn preset-btn" data-start="1" data-end="500">1-500</button>
+        <button type="button" class="btn preset-btn" data-start="501" data-end="1000">501-1000</button>
+        <button type="button" class="btn preset-btn" data-start="1" data-end="250">1-250</button>
+        <button type="button" class="btn preset-btn" data-start="251" data-end="500">251-500</button>
+        <button type="button" class="btn preset-btn" data-start="501" data-end="750">501-750</button>
+        <button type="button" class="btn preset-btn" data-start="751" data-end="1000">751-1000</button>
+        <span class="preset-divider" aria-hidden="true"></span>
+        <button type="button" class="btn filter-btn" id="btnFilterWrong"><span>Yanlışlarım (<span id="wrongCount">0</span>)</span></button>
+        <button type="button" class="btn filter-btn" id="btnFilterFav"><span>Favoriler (<span id="favCount">0</span>)</span></button>
+      </div>
+
+      <details class="test-presets-details">
+        <summary>Test Bazlı Hızlı Seçim (TEST 1 – TEST 10)</summary>
+        <div class="presets-row test-presets-row" id="testPresets">
+          <button type="button" class="btn preset-btn" data-start="1" data-end="100">TEST 1 (1-100)</button>
+          <button type="button" class="btn preset-btn" data-start="101" data-end="200">TEST 2 (101-200)</button>
+          <button type="button" class="btn preset-btn" data-start="201" data-end="300">TEST 3 (201-300)</button>
+          <button type="button" class="btn preset-btn" data-start="301" data-end="400">TEST 4 (301-400)</button>
+          <button type="button" class="btn preset-btn" data-start="401" data-end="500">TEST 5 (401-500)</button>
+          <button type="button" class="btn preset-btn" data-start="501" data-end="600">TEST 6 (501-600)</button>
+          <button type="button" class="btn preset-btn" data-start="601" data-end="700">TEST 7 (601-700)</button>
+          <button type="button" class="btn preset-btn" data-start="701" data-end="800">TEST 8 (701-800)</button>
+          <button type="button" class="btn preset-btn" data-start="801" data-end="900">TEST 9 (801-900)</button>
+          <button type="button" class="btn preset-btn" data-start="901" data-end="1000">TEST 10 (901-1000)</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Challenge Status Strip (only visible in Challenge Mode) -->
+    <section class="challenge-strip hidden" id="challengeStrip" aria-live="polite">
+      <div class="challenge-metric"><span>Süre:</span> <strong id="challengeTimer">00:00</strong></div>
+      <div class="challenge-metric"><span>Seri:</span> <strong id="challengeStreakVal">0</strong></div>
+      <div class="challenge-metric"><span>En İyi Seri:</span> <strong id="challengeBestStreak">0</strong></div>
+      <div class="challenge-metric"><span>Başarı:</span> <strong id="challengeAccuracy">%0</strong></div>
+    </section>
+
+    <!-- Progress Strip -->
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">Soru 1 / 999</span>
+        <div class="progress-right">
+          <span class="pill-test" id="questionTestBadge">TEST 1</span>
+          <button type="button" class="fav-btn" id="btnToggleFav" title="Favorilere ekle / çıkar (F)" aria-pressed="false">☆ Favori</button>
+        </div>
+      </div>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+
+    <!-- Main Question Card -->
+    <main class="question-area" id="questionArea">
+      <div class="empty-state hidden" id="emptyState">
+        <p id="emptyStateMsg">Bu filtrede gösterilecek soru yok.</p>
+        <button type="button" class="btn" id="btnClearFilter">Tüm Sorulara Dön (1-1000)</button>
+      </div>
+
+      <article id="questionContainer">
+        <h2 class="question-text" id="questionText">Yükleniyor...</h2>
+        <div class="options-list" id="optionsList" role="list"></div>
+        <div class="question-feedback hidden" id="questionFeedback" aria-live="polite"></div>
+        <div class="question-note hidden" id="questionNote"></div>
+      </article>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-footer" aria-label="Soru Gezinme">
+      <div class="nav-buttons">
+        <button type="button" class="btn nav-btn" id="btnPrev">← Önceki</button>
+        <button type="button" class="btn nav-btn btn-reveal" id="btnReveal">Cevabı Göster</button>
+        <button type="button" class="btn nav-btn nav-btn-primary" id="btnNext">Sonraki →</button>
+      </div>
+      <p class="shortcuts-hint">
+        Kısayollar: <kbd>A</kbd>–<kbd>D</kbd> veya <kbd>1</kbd>–<kbd>4</kbd> şık seç · <kbd>←</kbd> / <kbd>→</kbd> gezin · <kbd>Enter</kbd> sonraki · <kbd>F</kbd> favori · <kbd>T</kbd> tema · <kbd>G</kbd> gezgin
+      </p>
+    </nav>
+  </div>
+
+  <!-- Slide-over Navigator & Search Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="questionDrawer" aria-label="Soru Gezgini ve Arama">
+    <div class="drawer-header">
+      <h3>Soru Gezgini &amp; Arama</h3>
+      <button type="button" class="btn btn-icon" id="drawerCloseBtn" aria-label="Kapat">✕</button>
+    </div>
+    <div class="drawer-search-box">
+      <input type="search" id="drawerSearchInput" placeholder="Soru veya şık içinde ara (örn. titreşim, vinç, 4857)..." />
+      <div class="drawer-search-meta" id="drawerSearchMeta"></div>
+    </div>
+    <div class="drawer-legend">
+      <span><i class="dot dot-current"></i> Aktif</span>
+      <span><i class="dot dot-correct"></i> Doğru</span>
+      <span><i class="dot dot-wrong"></i> Yanlış</span>
+      <span><i class="dot dot-fav"></i> Favori</span>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+    <div class="drawer-footer-note">
+      Kaynak belgede 414, 877, 939 ve 949 numaralı sorular bulunmadığı için (ve 431, 526, 546 ikişer kez yer aldığı için) toplam 999 soru eksiksiz aktarılmıştır.
+    </div>
+  </aside>
+
+  <script src="questions-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
